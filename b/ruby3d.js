@@ -44,7 +44,7 @@ function blades(g,r,x,y,z,m,n=9,hub=.36,deep=.2){const f=new THREE.Group();f.pos
 function fan120(g,s,m,bm){const h=rr(s,s,s*.07);hole(h,0,0,s*.465);for(const a of[-1,1])for(const b of[-1,1])hole(h,a*s*.435,b*s*.435,s*.02);slab(g,h,.4,m,0,0,0,.02);for(let k=0;k<4;k++){const b=box(g,s*.93,.05,.05,m,0,0,-.16);b.rotation.z=k*Math.PI/4}return blades(g,s*.445,0,0,.03,bm,9,.36,.26)}
 const spinners=[];
 function setup(){
- ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.86;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;
  el.prepend(ren.domElement);scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.1,120);
  /* a photo studio made of soft boxes: metal needs something to reflect */
@@ -176,7 +176,7 @@ function face(g,w,h,t,x,y,z,o){const m=add(g,new THREE.PlaneGeometry(w,h),mat('#
 function many(g,geo,m,list){const o=new THREE.InstancedMesh(geo,m,list.length),d=new THREE.Object3D();list.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.rotation.set(p[3]||0,p[4]||0,p[5]||0);d.scale.setScalar(p[6]||1);d.updateMatrix();o.setMatrixAt(i,d.matrix)});o.castShadow=o.receiveShadow=true;g.add(o);return o}
 
 function setup(){
- ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.62;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,1.5));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.62;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
  const cv=ren.domElement;el.prepend(cv);scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,.1,100);
  {const s=new THREE.Scene(),b=(w,h,d,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);s.add(m)};b(40,30,40,0,0,0,'#8c8a88',.45);b(14,.2,12,3,13,0,'#fff',8);b(.2,14,8,-17,4,6,'#eaf2ff',5);b(.2,16,5,17,3,8,'#fff3e2',5);const p=new THREE.PMREMGenerator(ren);scene.environment=p.fromScene(s,.03).texture;p.dispose()}
  const k=new THREE.DirectionalLight('#fff6ea',2);k.position.set(5,11,6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:2,far:26});k.shadow.bias=-.0005;k.shadow.normalBias=.02;k.shadow.radius=3;scene.add(k);
@@ -234,7 +234,7 @@ function face(g,w,h,t,x,y,z,o){const m=add(g,new THREE.PlaneGeometry(w,h),mat('#
 function many(g,geo,m,list){const o=new THREE.InstancedMesh(geo,m,list.length),d=new THREE.Object3D();list.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.rotation.set(p[3]||0,p[4]||0,p[5]||0);d.scale.setScalar(p[6]||1);d.updateMatrix();o.setMatrixAt(i,d.matrix)});o.castShadow=o.receiveShadow=true;g.add(o);return o}
 
 function setup(){
- ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.62;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,1.5));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.62;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
  const cv=ren.domElement;el.prepend(cv);scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,.1,100);
  {const s=new THREE.Scene(),b=(w,h,d,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide}));m.position.set(x,y,z);s.add(m)};b(40,30,40,0,0,0,'#8c8a88',.45);b(14,.2,12,3,13,0,'#fff',8);b(.2,14,8,-17,4,6,'#eaf2ff',5);b(.2,16,5,17,3,8,'#fff3e2',5);const p=new THREE.PMREMGenerator(ren);scene.environment=p.fromScene(s,.03).texture;p.dispose()}
  const k=new THREE.DirectionalLight('#fff6ea',2);k.position.set(5,11,6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:2,far:26});k.shadow.bias=-.0005;k.shadow.normalBias=.02;k.shadow.radius=3;scene.add(k);

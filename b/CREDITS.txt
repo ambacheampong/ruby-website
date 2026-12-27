@@ -1,0 +1,14 @@
+Credits
+
+Car body and cabin
+"Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH.
+Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Based on "Free Concept Car 004" by Unity Fan (public domain, CC0).
+Changes: colours, materials and wheels changed, logos removed, parts regrouped, detail reduced, machinery added.
+
+Software
+three.js and GLTFLoader, MIT licence, https://threejs.org
+meshoptimizer decoder, MIT licence, (c) Arseny Kapoulkine
+
+Programming language and store logos: see logos/LICENSES.txt
