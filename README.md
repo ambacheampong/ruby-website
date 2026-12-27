@@ -13,6 +13,6 @@ Static HTML, CSS and JavaScript with no build step. Three.js r128 loads from cdn
 | `langs.js` | Programming language stories |
 | `logos/` | Language and store logos, with licences |
 
-The waitlist form is a preview and does not store email addresses.
+The waitlist form sends the email and role to a Google Apps Script, which adds a row to a private Google Sheet. `WAITLIST_URL` in `index.html` holds the script's address. While it is empty, the form is a preview and stores nothing.
 
 Credits are in `CREDITS.txt`.
